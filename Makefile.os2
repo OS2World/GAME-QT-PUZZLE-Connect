@@ -1,0 +1,39 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtMultimedia -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           -Ios2
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Multimedia_dll -lQt6Network_dll -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = main.obj gamelogic.obj gamesolver.obj moc_gamelogic.obj moc_gamesolver.obj qrc_os2.obj
+
+connect.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	@true
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+main.obj: os2/main.cpp 
+	g++ $(CXXFLAGS) -c -o $@ os2/main.cpp
+
+gamelogic.obj: gamelogic.cpp 
+	g++ $(CXXFLAGS) -c -o $@ gamelogic.cpp
+
+gamesolver.obj: gamesolver.cpp 
+	g++ $(CXXFLAGS) -c -o $@ gamesolver.cpp
+
+moc_gamelogic.cpp: gamelogic.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtMultimedia -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+moc_gamesolver.cpp: gamesolver.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtMultimedia -I$(QT)/include/QtNetwork -I$(QT)/include/QtWidgets $< -o $@
+
+qrc_os2.cpp: os2/os2.qrc qm
+	$(QT)/bin/rcc.exe -name os2 os2/os2.qrc -o $@

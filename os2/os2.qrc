@@ -1,0 +1,28 @@
+<RCC>
+<qresource prefix="/">
+<file alias="levels/easy-1.txt">../levels/easy-1.txt</file>
+<file alias="levels/easy-2.txt">../levels/easy-2.txt</file>
+<file alias="levels/easy-3.txt">../levels/easy-3.txt</file>
+<file alias="levels/easy-4.txt">../levels/easy-4.txt</file>
+<file alias="levels/easy-5.txt">../levels/easy-5.txt</file>
+<file alias="levels/expert-1.txt">../levels/expert-1.txt</file>
+<file alias="levels/expert-2.txt">../levels/expert-2.txt</file>
+<file alias="levels/expert-3.txt">../levels/expert-3.txt</file>
+<file alias="levels/expert-4.txt">../levels/expert-4.txt</file>
+<file alias="levels/expert-5.txt">../levels/expert-5.txt</file>
+<file alias="levels/hard-1.txt">../levels/hard-1.txt</file>
+<file alias="levels/hard-2.txt">../levels/hard-2.txt</file>
+<file alias="levels/hard-3.txt">../levels/hard-3.txt</file>
+<file alias="levels/hard-4.txt">../levels/hard-4.txt</file>
+<file alias="levels/hard-5.txt">../levels/hard-5.txt</file>
+<file alias="levels/medium-1.txt">../levels/medium-1.txt</file>
+<file alias="levels/medium-2.txt">../levels/medium-2.txt</file>
+<file alias="levels/medium-3.txt">../levels/medium-3.txt</file>
+<file alias="levels/medium-4.txt">../levels/medium-4.txt</file>
+<file alias="levels/medium-5.txt">../levels/medium-5.txt</file>
+<file alias="sounds/pop.wav">sounds/pop.wav</file>
+<file alias="sounds/join.wav">sounds/join.wav</file>
+<file alias="sounds/fill.wav">sounds/fill.wav</file>
+<file alias="sounds/win.wav">sounds/win.wav</file>
+</qresource>
+</RCC>
