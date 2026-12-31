@@ -29,3 +29,6 @@ ui_*.h
 *.obj
 *.exe
 qrc_*
+/customlevels/converter
+/solver/solve
+*.key
